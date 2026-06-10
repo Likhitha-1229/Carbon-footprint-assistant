@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carbon Footprint Assistant</title>
+</head>
+<body>
+
+  <h2>🌱 Carbon Footprint Assistant</h2>
+
+  <label>Travel (km/day):</label><br>
+  <input id="travel"><br><br>
+
+  <label>Electricity (units/month):</label><br>
+  <input id="electricity"><br><br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      let travel = document.getElementById("travel").value;
+      let electricity = document.getElementById("electricity").value;
+
+      let carbon = (travel * 0.21) + (electricity * 0.5);
+
+      let message = "Your carbon footprint: " + carbon.toFixed(2) + " kg CO2";
+
+      if (carbon > 50) {
+        message += "\n⚠️ Reduce usage!";
+      } else {
+        message += "\n✅ Good job!";
+      }
+
+      document.getElementById("result").innerText = message;
+    }
+  </script>
+
+</body>
+</html>
