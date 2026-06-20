@@ -89,10 +89,20 @@ function calculate() {
 
     let result = (travel * 0.21) + (electricity * 0.5);
 
+    let message = "";
+
+    if (result > 50) {
+        message = "⚠️ Your carbon footprint is high. Try to reduce travel and save electricity.";
+    } else if (result > 20) {
+        message = "⚡ Moderate footprint. You can improve by using public transport and reducing power usage.";
+    } else {
+        message = "🌱 Great job! Your carbon footprint is low. Keep it up!";
+    }
+
     document.getElementById("result").innerText =
-        "Your Carbon Footprint: " + result.toFixed(2) + " kg CO₂/day";
+        "Your Carbon Footprint: " + result.toFixed(2) + " kg CO₂/day\n" + message;
 }
-  </script>
+</script>
 
 </body>
 </html>
