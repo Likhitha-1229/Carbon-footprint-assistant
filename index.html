@@ -4,87 +4,94 @@
   <title>Carbon Footprint Assistant</title>
 
   <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #a8e063, #56ab2f);
-      margin: 0;
-      padding: 0;
-      text-align: center;
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #56ab2f, #a8e063);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
 
-    .container {
-      background: white;
-      padding: 20px;
-      margin: 50px auto;
-      width: 90%;
-      max-width: 400px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
+/* Main container */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
 
-    h2 {
-      color: #2e7d32;
-    }
+/* Heading */
+h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
 
-    input {
-      width: 80%;
-      padding: 10px;
-      margin: 10px 0;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
+/* Inputs */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
 
-    button {
-      padding: 10px 20px;
-      background: #2e7d32;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+/* Button */
+button {
+    padding: 10px 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-    button:hover {
-      background: #1b5e20;
-    }
+button:hover {
+    background: #1b5e20;
+}
 
-    #result {
-      margin-top: 15px;
-      font-weight: bold;
-    }
-  </style>
+/* Result */
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+</style>
 </head>
 <body>
 
-<div class="container"></div>
+<div class="container">
+  <h1>🌱 Carbon Footprint Assistant</h1>
+  <p>Track your daily environmental impact</p>
 
-  <h2>🌱 Carbon Footprint Assistant</h2>
-  <label>Travel (km/day):</label><br>
-  <input id="travel"><br><br>
+  <div class="input-group">
+    <label>🚗 Travel (km/day)</label>
+    <input type="number" id="travel" placeholder="Enter km">
+  </div>
 
-  <label>Electricity (units/month):</label><br>
-  <input id="electricity"><br><br>
+  <div class="input-group">
+    <label>⚡ Electricity (units/month)</label>
+    <input type="number" id="electricity" placeholder="Enter units">
+  </div>
 
-  <button onclick="calculate()">Calculate</button>
+  <button onclick="calculate()">Calculate Footprint</button>
 
-  <p id="result"></p>
-
+  <div id="result"></div>
+</div>
   <script>
-    function calculate() {
-      let travel = document.getElementById("travel").value;
-      let electricity = document.getElementById("electricity").value;
+function calculate() {
+    let travel = document.getElementById("travel").value;
+    let electricity = document.getElementById("electricity").value;
 
-      let carbon = (travel * 0.21) + (electricity * 0.5);
+    let result = (travel * 0.21) + (electricity * 0.5);
 
-      let message = "Your carbon footprint: " + carbon.toFixed(2) + " kg CO2";
-
-      if (carbon > 50) {
-        message += "\n⚠️ Reduce usage!";
-      } else {
-        message += "\n✅ Good job!";
-      }
-
-      document.getElementById("result").innerText = message;
-    }
+    document.getElementById("result").innerText =
+        "Your Carbon Footprint: " + result.toFixed(2) + " kg CO₂/day";
+}
   </script>
 
 </body>
